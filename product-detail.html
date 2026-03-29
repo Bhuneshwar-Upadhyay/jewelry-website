@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — AURUM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{gold:{50:'#FFF9E6',100:'#FFF0BF',200:'#FFE699',300:'#FFDB6D',400:'#FFD14D',500:'#D4AF37',600:'#B8960F',700:'#8B7200',800:'#5E4D00',900:'#312800'},luxury:{cream:'#FAF3E0',beige:'#F5E6CC',dark:'#1A1A1A',deeper:'#0D0D0D',charcoal:'#2C2C2C'}},fontFamily:{playfair:['Playfair Display','serif'],poppins:['Poppins','sans-serif']}}}}</script>
+</head>
+<body class="font-poppins bg-luxury-cream text-luxury-dark dark:bg-luxury-deeper dark:text-luxury-cream transition-colors duration-500">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-luxury-cream/80 dark:bg-luxury-deeper/80 backdrop-blur-xl border-b border-gold-500/10 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="font-playfair text-2xl md:text-3xl tracking-[0.3em] text-gold-500 font-bold">AURUM</a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-sm tracking-[0.2em] uppercase">Home</a>
+          <a href="product.html" class="nav-link active text-sm tracking-[0.2em] uppercase">Collections</a>
+          <a href="blog.html" class="nav-link text-sm tracking-[0.2em] uppercase">Journal</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition" aria-label="Toggle theme">
+            <svg id="sunIcon" class="w-5 h-5 text-gold-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="moonIcon" class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button id="cartBtn" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition relative" aria-label="Cart">
+            <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-gold-500 text-luxury-dark text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <div class="mb-8 text-sm opacity-50">
+        <a href="index.html" class="hover:text-gold-500 transition">Home</a> / 
+        <a href="product.html" class="hover:text-gold-500 transition">Collections</a> / 
+        <span class="text-gold-500" id="breadcrumbName">Eternal Radiance Ring</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Image Gallery -->
+        <div class="space-y-4">
+          <div class="relative aspect-square overflow-hidden bg-luxury-beige/30 dark:bg-luxury-charcoal/30 group cursor-zoom-in" id="mainImageWrap">
+            <img id="mainImage" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80" alt="Eternal Radiance Ring" class="w-full h-full object-cover transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2" id="thumbGallery">
+            <button class="aspect-square overflow-hidden border-2 border-gold-500 opacity-100 thumb-btn" data-img="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80">
+              <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200&q=80" alt="" class="w-full h-full object-cover">
+            </button>
+            <button class="aspect-square overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition thumb-btn" data-img="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800&q=80">
+              <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=200&q=80" alt="" class="w-full h-full object-cover">
+            </button>
+            <button class="aspect-square overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition thumb-btn" data-img="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800&q=80">
+              <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=200&q=80" alt="" class="w-full h-full object-cover">
+            </button>
+            <button class="aspect-square overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition thumb-btn" data-img="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80">
+              <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200&q=80" alt="" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="lg:py-4">
+          <p class="text-gold-500 tracking-[0.3em] text-xs uppercase mb-2">Rings Collection</p>
+          <h1 class="font-playfair text-3xl md:text-4xl mb-4">Eternal Radiance Ring</h1>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="flex gap-0.5 text-gold-500">★★★★★</div>
+            <span class="text-sm opacity-50">(128 reviews)</span>
+          </div>
+          <p class="font-playfair text-3xl text-gold-500 mb-6">$4,850</p>
+          <p class="text-sm opacity-60 leading-relaxed mb-8">A breathtaking masterpiece featuring a 2-carat brilliant-cut diamond, set in 18K white gold with a pavé diamond band. Each facet is precision-cut to maximize fire and brilliance.</p>
+
+          <!-- Size -->
+          <div class="mb-6">
+            <p class="text-sm font-medium mb-3">Size</p>
+            <div class="flex gap-2">
+              <button class="size-btn w-12 h-12 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-size="5">5</button>
+              <button class="size-btn w-12 h-12 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-size="6">6</button>
+              <button class="size-btn w-12 h-12 border border-gold-500 bg-gold-500/10 text-sm active" data-size="7">7</button>
+              <button class="size-btn w-12 h-12 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-size="8">8</button>
+              <button class="size-btn w-12 h-12 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-size="9">9</button>
+            </div>
+          </div>
+
+          <!-- Material -->
+          <div class="mb-8">
+            <p class="text-sm font-medium mb-3">Material</p>
+            <div class="flex gap-2">
+              <button class="mat-btn px-5 py-2 border border-gold-500 bg-gold-500/10 text-sm active">White Gold</button>
+              <button class="mat-btn px-5 py-2 border border-gold-500/20 text-sm hover:border-gold-500 transition">Yellow Gold</button>
+              <button class="mat-btn px-5 py-2 border border-gold-500/20 text-sm hover:border-gold-500 transition">Rose Gold</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex gap-3 mb-8">
+            <button onclick="addToCart({id:1,name:'Eternal Radiance Ring',price:4850,image:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80'});showToast('Added to bag!')" class="flex-1 py-4 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.1em] uppercase hover:bg-gold-400 transition">Add to Bag</button>
+            <button onclick="toggleWishlist(1);showToast('Added to wishlist!')" class="w-14 h-14 border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 transition" aria-label="Wishlist">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+
+          <!-- Specs -->
+          <div class="border-t border-gold-500/10 pt-8 space-y-4">
+            <details class="group">
+              <summary class="flex justify-between items-center cursor-pointer py-2 text-sm font-medium">Description <svg class="w-4 h-4 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary>
+              <p class="text-sm opacity-60 leading-relaxed pb-4">The Eternal Radiance Ring is our signature piece, meticulously handcrafted over 120 hours by our master jewelers. The center stone is GIA-certified, ensuring the highest standards of quality and authenticity.</p>
+            </details>
+            <details class="group border-t border-gold-500/10">
+              <summary class="flex justify-between items-center cursor-pointer py-2 text-sm font-medium">Specifications <svg class="w-4 h-4 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary>
+              <div class="text-sm opacity-60 pb-4 space-y-2">
+                <p>• Metal: 18K White Gold</p><p>• Center Stone: 2ct Brilliant Cut Diamond</p><p>• Clarity: VS1</p><p>• Color: D</p><p>• Band Width: 2.5mm</p><p>• Weight: 4.2g</p>
+              </div>
+            </details>
+            <details class="group border-t border-gold-500/10">
+              <summary class="flex justify-between items-center cursor-pointer py-2 text-sm font-medium">Shipping & Returns <svg class="w-4 h-4 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary>
+              <p class="text-sm opacity-60 leading-relaxed pb-4">Complimentary insured shipping worldwide. 30-day return policy. Each piece comes in our signature AURUM presentation box.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="mt-24 scroll-reveal">
+        <h2 class="font-playfair text-3xl mb-8">Customer <em class="text-gold-500">Reviews</em></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white/60 dark:bg-luxury-charcoal/40 p-6 border border-gold-500/10">
+            <div class="flex gap-1 text-gold-500 mb-2 text-sm">★★★★★</div>
+            <p class="text-sm opacity-70 leading-relaxed mb-4">"Absolutely stunning. The ring sparkles magnificently in any light. My wife was speechless when she saw it."</p>
+            <p class="text-xs font-medium">Michael R. — <span class="opacity-50">Verified Purchase</span></p>
+          </div>
+          <div class="bg-white/60 dark:bg-luxury-charcoal/40 p-6 border border-gold-500/10">
+            <div class="flex gap-1 text-gold-500 mb-2 text-sm">★★★★★</div>
+            <p class="text-sm opacity-70 leading-relaxed mb-4">"The quality is exceptional. The packaging made the gifting experience even more special. Worth every penny."</p>
+            <p class="text-xs font-medium">Elena K. — <span class="opacity-50">Verified Purchase</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-luxury-cream dark:bg-luxury-dark z-50 translate-x-full transition-transform duration-500 flex flex-col">
+    <div class="flex items-center justify-between p-6 border-b border-gold-500/10"><h3 class="font-playfair text-xl">Shopping Bag</h3><button id="closeCart" class="w-10 h-10 flex items-center justify-center hover:text-gold-500 transition">✕</button></div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6"><p class="text-center opacity-40 py-12">Your bag is empty</p></div>
+    <div id="cartFooter" class="p-6 border-t border-gold-500/10 hidden"><div class="flex justify-between mb-4"><span class="opacity-60">Subtotal</span><span id="cartTotal" class="font-semibold">$0</span></div><button class="w-full py-4 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.1em] uppercase hover:bg-gold-400 transition">Checkout</button></div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-luxury-dark dark:bg-luxury-cream text-white dark:text-luxury-dark px-6 py-3 rounded-full text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

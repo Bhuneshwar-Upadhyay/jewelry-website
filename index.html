@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURUM — Luxury Jewelry</title>
+  <meta name="description" content="Discover timeless elegance with AURUM's handcrafted luxury jewelry collections.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: { 50:'#FFF9E6', 100:'#FFF0BF', 200:'#FFE699', 300:'#FFDB6D', 400:'#FFD14D', 500:'#D4AF37', 600:'#B8960F', 700:'#8B7200', 800:'#5E4D00', 900:'#312800' },
+            luxury: { cream:'#FAF3E0', beige:'#F5E6CC', dark:'#1A1A1A', deeper:'#0D0D0D', charcoal:'#2C2C2C' }
+          },
+          fontFamily: { playfair:['Playfair Display','serif'], poppins:['Poppins','sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-poppins bg-luxury-cream text-luxury-dark dark:bg-luxury-deeper dark:text-luxury-cream transition-colors duration-500">
+
+  <!-- LOADER -->
+  <div id="loader" class="fixed inset-0 z-[9999] bg-luxury-dark flex items-center justify-center">
+    <div class="text-center">
+      <h1 class="font-playfair text-gold-500 text-5xl md:text-7xl tracking-widest loader-title">AURUM</h1>
+      <div class="w-32 h-[2px] bg-gold-500/30 mx-auto mt-4 overflow-hidden"><div class="h-full bg-gold-500 loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="font-playfair text-2xl md:text-3xl tracking-[0.3em] text-gold-500 font-bold">AURUM</a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link active text-sm tracking-[0.2em] uppercase">Home</a>
+          <a href="product.html" class="nav-link text-sm tracking-[0.2em] uppercase">Collections</a>
+          <a href="blog.html" class="nav-link text-sm tracking-[0.2em] uppercase">Journal</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition" aria-label="Toggle theme">
+            <svg id="sunIcon" class="w-5 h-5 text-gold-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="moonIcon" class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <a href="product.html" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition relative" aria-label="Wishlist">
+            <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            <span id="wishlistCount" class="absolute -top-1 -right-1 w-5 h-5 bg-gold-500 text-luxury-dark text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </a>
+          <button id="cartBtn" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition relative" aria-label="Cart">
+            <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-gold-500 text-luxury-dark text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+            <span class="w-6 h-[1.5px] bg-gold-500 transition-transform burger-line"></span>
+            <span class="w-6 h-[1.5px] bg-gold-500 transition-opacity burger-line"></span>
+            <span class="w-6 h-[1.5px] bg-gold-500 transition-transform burger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 bg-luxury-cream/95 dark:bg-luxury-deeper/95 backdrop-blur-xl">
+      <div class="px-6 py-8 flex flex-col gap-6">
+        <a href="index.html" class="text-sm tracking-[0.2em] uppercase text-gold-500">Home</a>
+        <a href="product.html" class="text-sm tracking-[0.2em] uppercase hover:text-gold-500 transition">Collections</a>
+        <a href="blog.html" class="text-sm tracking-[0.2em] uppercase hover:text-gold-500 transition">Journal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO DESIGN 1: Full-screen cinematic ============ -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-luxury-dark via-luxury-charcoal to-luxury-dark"></div>
+    <div class="absolute inset-0 opacity-20" style="background-image:url('https://images.unsplash.com/photo-1515562141589-67f0d932b7f6?w=1920&q=80');background-size:cover;background-position:center;"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-luxury-dark/90 via-luxury-dark/50 to-transparent"></div>
+    <!-- Decorative elements -->
+    <div class="absolute top-1/2 right-[15%] w-[400px] h-[400px] rounded-full border border-gold-500/10 -translate-y-1/2 hidden lg:block hero-circle"></div>
+    <div class="absolute top-1/2 right-[12%] w-[500px] h-[500px] rounded-full border border-gold-500/5 -translate-y-1/2 hidden lg:block hero-circle-2"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-2xl">
+        <p class="text-gold-500/70 tracking-[0.5em] text-xs md:text-sm uppercase mb-6 hero-subtitle">— Handcrafted Luxury —</p>
+        <h1 class="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white leading-[0.95] mb-8">
+          <span class="block hero-title-line">Timeless</span>
+          <span class="block hero-title-line"><em class="text-gold-500">Elegance</em></span>
+        </h1>
+        <p class="text-white/60 text-base md:text-lg max-w-md mb-10 leading-relaxed hero-desc">Discover exquisite jewelry pieces that tell your unique story. Each creation is a masterpiece of artistry and passion.</p>
+        <div class="flex flex-wrap gap-4 hero-cta">
+          <a href="product.html" class="group relative px-10 py-4 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.15em] uppercase overflow-hidden transition-all hover:shadow-[0_0_40px_rgba(212,175,55,0.3)]">
+            <span class="relative z-10">Shop Now</span>
+            <div class="absolute inset-0 bg-gold-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+          </a>
+          <a href="#collections" class="px-10 py-4 border border-gold-500/40 text-gold-500 font-medium text-sm tracking-[0.15em] uppercase hover:bg-gold-500/10 transition-all">Explore</a>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gold-500/50">
+      <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+      <div class="w-[1px] h-10 bg-gold-500/20 relative overflow-hidden"><div class="w-full h-1/2 bg-gold-500 animate-bounce"></div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="py-6 bg-gold-500/5 dark:bg-gold-500/5 overflow-hidden border-y border-gold-500/10">
+    <div class="marquee-track flex gap-12 whitespace-nowrap">
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ RINGS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ NECKLACES</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ BRACELETS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ EARRINGS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ DIAMONDS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ GOLD</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ PLATINUM</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ RINGS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ NECKLACES</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ BRACELETS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ EARRINGS</span>
+      <span class="font-playfair text-lg text-gold-500/40 tracking-[0.3em]">✦ DIAMONDS</span>
+    </div>
+  </div>
+
+  <!-- FEATURED COLLECTIONS -->
+  <section id="collections" class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">Our Collections</p>
+        <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl mb-4">Curated for <em class="text-gold-500">You</em></h2>
+        <div class="w-20 h-[1px] bg-gold-500/30 mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <a href="product.html" class="group relative aspect-[3/4] overflow-hidden scroll-reveal">
+          <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&q=80" alt="Rings Collection" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <p class="text-gold-500/70 text-xs tracking-[0.3em] uppercase mb-2">24 Pieces</p>
+            <h3 class="font-playfair text-3xl text-white mb-3">Rings</h3>
+            <div class="flex items-center gap-2 text-white/60 text-sm group-hover:text-gold-500 transition">
+              <span>Explore</span>
+              <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="product.html" class="group relative aspect-[3/4] overflow-hidden scroll-reveal" style="--delay:0.15s">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Necklaces Collection" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <p class="text-gold-500/70 text-xs tracking-[0.3em] uppercase mb-2">18 Pieces</p>
+            <h3 class="font-playfair text-3xl text-white mb-3">Necklaces</h3>
+            <div class="flex items-center gap-2 text-white/60 text-sm group-hover:text-gold-500 transition">
+              <span>Explore</span>
+              <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="product.html" class="group relative aspect-[3/4] overflow-hidden scroll-reveal" style="--delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Bracelets Collection" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <p class="text-gold-500/70 text-xs tracking-[0.3em] uppercase mb-2">15 Pieces</p>
+            <h3 class="font-playfair text-3xl text-white mb-3">Bracelets</h3>
+            <div class="flex items-center gap-2 text-white/60 text-sm group-hover:text-gold-500 transition">
+              <span>Explore</span>
+              <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section class="py-24 md:py-32 bg-luxury-dark dark:bg-luxury-charcoal text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="scroll-reveal">
+          <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">Our Story</p>
+          <h2 class="font-playfair text-4xl md:text-5xl leading-tight mb-8">Where Art Meets <em class="text-gold-500">Luxury</em></h2>
+          <p class="text-white/60 leading-relaxed mb-6">Since 1892, AURUM has been the hallmark of exceptional craftsmanship. Each piece is born from the hands of master artisans who pour decades of expertise into every facet and setting.</p>
+          <p class="text-white/60 leading-relaxed mb-10">We source only the finest gemstones and precious metals, ensuring that every creation is not just jewelry, but a legacy to be cherished across generations.</p>
+          <div class="flex gap-12">
+            <div><p class="font-playfair text-4xl text-gold-500">130+</p><p class="text-white/40 text-sm mt-1">Years of Legacy</p></div>
+            <div><p class="font-playfair text-4xl text-gold-500">50k+</p><p class="text-white/40 text-sm mt-1">Happy Clients</p></div>
+            <div><p class="font-playfair text-4xl text-gold-500">100%</p><p class="text-white/40 text-sm mt-1">Handcrafted</p></div>
+          </div>
+        </div>
+        <div class="relative scroll-reveal">
+          <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=700&q=80" alt="Jewelry craftsmanship" class="w-full aspect-[4/5] object-cover" loading="lazy">
+          <div class="absolute -bottom-6 -left-6 w-48 h-48 border border-gold-500/20"></div>
+          <div class="absolute -top-6 -right-6 w-48 h-48 border border-gold-500/20"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 scroll-reveal">
+        <div>
+          <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">Bestsellers</p>
+          <h2 class="font-playfair text-4xl md:text-5xl">Most <em class="text-gold-500">Loved</em></h2>
+        </div>
+        <a href="product.html" class="mt-4 md:mt-0 text-sm tracking-[0.15em] uppercase text-gold-500 hover:text-gold-400 transition flex items-center gap-2">View All <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6" id="bestsellers"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-24 md:py-32 bg-luxury-beige/50 dark:bg-luxury-charcoal/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">Testimonials</p>
+        <h2 class="font-playfair text-4xl md:text-5xl">Words from Our <em class="text-gold-500">Clients</em></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white/60 dark:bg-luxury-dark/60 backdrop-blur-sm p-8 border border-gold-500/10 scroll-reveal">
+          <div class="flex gap-1 mb-4"><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span></div>
+          <p class="text-sm leading-relaxed mb-6 opacity-70">"The diamond pendant I received exceeded all expectations. The craftsmanship is unparalleled, and the attention to detail is remarkable."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500">S</div>
+            <div><p class="text-sm font-medium">Sophia Laurent</p><p class="text-xs opacity-50">Verified Buyer</p></div>
+          </div>
+        </div>
+        <div class="bg-white/60 dark:bg-luxury-dark/60 backdrop-blur-sm p-8 border border-gold-500/10 scroll-reveal" style="--delay:0.15s">
+          <div class="flex gap-1 mb-4"><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span></div>
+          <p class="text-sm leading-relaxed mb-6 opacity-70">"AURUM's engagement ring collection is breathtaking. My fiancée was moved to tears. Truly a masterpiece that will be treasured forever."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500">J</div>
+            <div><p class="text-sm font-medium">James Chen</p><p class="text-xs opacity-50">Verified Buyer</p></div>
+          </div>
+        </div>
+        <div class="bg-white/60 dark:bg-luxury-dark/60 backdrop-blur-sm p-8 border border-gold-500/10 scroll-reveal" style="--delay:0.3s">
+          <div class="flex gap-1 mb-4"><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span><span class="text-gold-500">★</span></div>
+          <p class="text-sm leading-relaxed mb-6 opacity-70">"The bespoke bracelet was exactly what I envisioned. The team was incredibly attentive and the packaging felt like unwrapping a dream."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500">A</div>
+            <div><p class="text-sm font-medium">Aria Rossi</p><p class="text-xs opacity-50">Verified Buyer</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GALLERY -->
+  <section class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 scroll-reveal">
+      <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">@AURUM.JEWELRY</p>
+      <h2 class="font-playfair text-4xl md:text-5xl">Follow Our <em class="text-gold-500">Journey</em></h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-1">
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal">
+        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+        <div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors flex items-center justify-center"><svg class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></div>
+      </a>
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy"><div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors"></div></a>
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy"><div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors"></div></a>
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy"><div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors"></div></a>
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal hidden md:block"><img src="https://images.unsplash.com/photo-1600721391776-b5cd0e0048f5?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy"><div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors"></div></a>
+      <a href="#" class="group relative aspect-square overflow-hidden scroll-reveal hidden lg:block"><img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=400&q=80" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy"><div class="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/20 transition-colors"></div></a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="py-24 md:py-32 bg-luxury-dark dark:bg-luxury-deeper text-white">
+    <div class="max-w-2xl mx-auto px-4 text-center scroll-reveal">
+      <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-4">Newsletter</p>
+      <h2 class="font-playfair text-4xl md:text-5xl mb-4">Stay <em class="text-gold-500">Inspired</em></h2>
+      <p class="text-white/50 mb-10">Subscribe to receive exclusive offers, new collection previews, and artisan stories.</p>
+      <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="event.preventDefault();showToast('Subscribed successfully!');this.reset();">
+        <input type="email" required placeholder="Your email address" class="flex-1 px-6 py-4 bg-white/5 border border-gold-500/20 text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 transition text-sm">
+        <button type="submit" class="px-8 py-4 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.1em] uppercase hover:bg-gold-400 transition">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-16 border-t border-gold-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <a href="index.html" class="font-playfair text-2xl tracking-[0.3em] text-gold-500 font-bold">AURUM</a>
+          <p class="text-sm opacity-50 mt-4 leading-relaxed">Handcrafted luxury jewelry since 1892. Every piece tells a story of artistry and devotion.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold tracking-[0.2em] uppercase mb-4">Quick Links</h4>
+          <ul class="space-y-3 text-sm opacity-60">
+            <li><a href="product.html" class="hover:text-gold-500 transition">Collections</a></li>
+            <li><a href="blog.html" class="hover:text-gold-500 transition">Journal</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">About Us</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold tracking-[0.2em] uppercase mb-4">Customer Care</h4>
+          <ul class="space-y-3 text-sm opacity-60">
+            <li><a href="#" class="hover:text-gold-500 transition">Shipping & Returns</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Size Guide</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Care Instructions</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold tracking-[0.2em] uppercase mb-4">Contact</h4>
+          <ul class="space-y-3 text-sm opacity-60">
+            <li>hello@aurum.jewelry</li>
+            <li>+1 (555) 123-4567</li>
+            <li>Fifth Avenue, New York</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gold-500/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-40">
+        <p>© 2026 AURUM. All rights reserved.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-gold-500 transition">Privacy Policy</a><a href="#" class="hover:text-gold-500 transition">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-gold-500 text-luxury-dark rounded-full flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-gold-400 z-40" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-luxury-cream dark:bg-luxury-dark z-50 translate-x-full transition-transform duration-500 flex flex-col">
+    <div class="flex items-center justify-between p-6 border-b border-gold-500/10">
+      <h3 class="font-playfair text-xl">Shopping Bag</h3>
+      <button id="closeCart" class="w-10 h-10 flex items-center justify-center hover:text-gold-500 transition">✕</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+      <p class="text-center opacity-40 py-12">Your bag is empty</p>
+    </div>
+    <div id="cartFooter" class="p-6 border-t border-gold-500/10 hidden">
+      <div class="flex justify-between mb-4"><span class="opacity-60">Subtotal</span><span id="cartTotal" class="font-semibold">$0</span></div>
+      <button class="w-full py-4 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.1em] uppercase hover:bg-gold-400 transition">Checkout</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-luxury-dark dark:bg-luxury-cream text-white dark:text-luxury-dark px-6 py-3 rounded-full text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickViewOverlay" class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="quickViewModal" class="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[900px] md:max-h-[80vh] bg-luxury-cream dark:bg-luxury-dark z-50 scale-95 opacity-0 pointer-events-none transition-all duration-300 overflow-y-auto">
+    <button id="closeQuickView" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center hover:text-gold-500 transition z-10">✕</button>
+    <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

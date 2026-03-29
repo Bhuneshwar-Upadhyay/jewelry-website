@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal — AURUM Luxury Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{gold:{50:'#FFF9E6',100:'#FFF0BF',200:'#FFE699',300:'#FFDB6D',400:'#FFD14D',500:'#D4AF37',600:'#B8960F',700:'#8B7200',800:'#5E4D00',900:'#312800'},luxury:{cream:'#FAF3E0',beige:'#F5E6CC',dark:'#1A1A1A',deeper:'#0D0D0D',charcoal:'#2C2C2C'}},fontFamily:{playfair:['Playfair Display','serif'],poppins:['Poppins','sans-serif']}}}}</script>
+</head>
+<body class="font-poppins bg-luxury-cream text-luxury-dark dark:bg-luxury-deeper dark:text-luxury-cream transition-colors duration-500">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-luxury-cream/80 dark:bg-luxury-deeper/80 backdrop-blur-xl border-b border-gold-500/10 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="font-playfair text-2xl md:text-3xl tracking-[0.3em] text-gold-500 font-bold">AURUM</a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-sm tracking-[0.2em] uppercase">Home</a>
+          <a href="product.html" class="nav-link text-sm tracking-[0.2em] uppercase">Collections</a>
+          <a href="blog.html" class="nav-link active text-sm tracking-[0.2em] uppercase">Journal</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition" aria-label="Toggle theme">
+            <svg id="sunIcon" class="w-5 h-5 text-gold-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="moonIcon" class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="pt-32 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-gold-500 tracking-[0.4em] text-xs uppercase mb-2">Stories & Insights</p>
+      <h1 class="font-playfair text-4xl md:text-5xl">The <em class="text-gold-500">Journal</em></h1>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center gap-4 mb-12">
+        <button class="blog-cat-btn px-5 py-2 border border-gold-500 bg-gold-500/10 text-sm active" data-cat="all">All</button>
+        <button class="blog-cat-btn px-5 py-2 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-cat="trends">Trends</button>
+        <button class="blog-cat-btn px-5 py-2 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-cat="guides">Guides</button>
+        <button class="blog-cat-btn px-5 py-2 border border-gold-500/20 text-sm hover:border-gold-500 transition" data-cat="stories">Stories</button>
+        <div class="ml-auto">
+          <input type="text" id="blogSearch" placeholder="Search articles..." class="px-4 py-2 bg-transparent border border-gold-500/20 text-sm focus:outline-none focus:border-gold-500/50 transition w-48">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blogGrid">
+        <!-- Blog Card 1 -->
+        <a href="blog-detail.html" class="group scroll-reveal">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Trends</span>
+            <span class="text-xs opacity-40">March 15, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">The Rise of Sustainable Luxury Jewelry</h3>
+          <p class="text-sm opacity-50 line-clamp-2">Exploring how ethical sourcing and sustainable practices are reshaping the future of fine jewelry without compromising on elegance.</p>
+        </a>
+        <!-- Blog Card 2 -->
+        <a href="blog-detail.html" class="group scroll-reveal" style="--delay:0.1s">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Guides</span>
+            <span class="text-xs opacity-40">March 8, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">How to Choose the Perfect Engagement Ring</h3>
+          <p class="text-sm opacity-50 line-clamp-2">A comprehensive guide to finding a ring that captures your love story, from the 4 Cs of diamonds to the perfect setting.</p>
+        </a>
+        <!-- Blog Card 3 -->
+        <a href="blog-detail.html" class="group scroll-reveal" style="--delay:0.2s">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1515562141589-67f0d932b7f6?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Stories</span>
+            <span class="text-xs opacity-40">February 28, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">Behind the Craft: A Day with Our Master Artisan</h3>
+          <p class="text-sm opacity-50 line-clamp-2">Step inside AURUM's atelier and discover the painstaking dedication behind every handcrafted piece.</p>
+        </a>
+        <!-- Blog Card 4 -->
+        <a href="blog-detail.html" class="group scroll-reveal">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Trends</span>
+            <span class="text-xs opacity-40">February 20, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">Spring 2026: Jewelry Trends to Watch</h3>
+          <p class="text-sm opacity-50 line-clamp-2">From bold statement pieces to delicate layering, discover the trends defining this season's most coveted looks.</p>
+        </a>
+        <!-- Blog Card 5 -->
+        <a href="blog-detail.html" class="group scroll-reveal" style="--delay:0.1s">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Guides</span>
+            <span class="text-xs opacity-40">February 12, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">Caring for Your Fine Jewelry: Expert Tips</h3>
+          <p class="text-sm opacity-50 line-clamp-2">Learn how to maintain the brilliance of your precious pieces with professional care techniques you can do at home.</p>
+        </a>
+        <!-- Blog Card 6 -->
+        <a href="blog-detail.html" class="group scroll-reveal" style="--delay:0.2s">
+          <div class="aspect-[4/3] overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-2 py-1">Stories</span>
+            <span class="text-xs opacity-40">January 30, 2026</span>
+          </div>
+          <h3 class="font-playfair text-xl mb-2 group-hover:text-gold-500 transition">The History of Gold in Fine Jewelry</h3>
+          <p class="text-sm opacity-50 line-clamp-2">From ancient civilizations to modern luxury, trace the timeless journey of gold as humanity's most cherished metal.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 border-t border-gold-500/10">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <a href="index.html" class="font-playfair text-xl tracking-[0.3em] text-gold-500">AURUM</a>
+      <p class="text-xs opacity-40 mt-4">© 2026 AURUM. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-luxury-dark dark:bg-luxury-cream text-white dark:text-luxury-dark px-6 py-3 rounded-full text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

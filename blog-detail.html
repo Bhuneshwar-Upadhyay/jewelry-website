@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rise of Sustainable Luxury — AURUM Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{gold:{50:'#FFF9E6',100:'#FFF0BF',200:'#FFE699',300:'#FFDB6D',400:'#FFD14D',500:'#D4AF37',600:'#B8960F',700:'#8B7200',800:'#5E4D00',900:'#312800'},luxury:{cream:'#FAF3E0',beige:'#F5E6CC',dark:'#1A1A1A',deeper:'#0D0D0D',charcoal:'#2C2C2C'}},fontFamily:{playfair:['Playfair Display','serif'],poppins:['Poppins','sans-serif']}}}}</script>
+</head>
+<body class="font-poppins bg-luxury-cream text-luxury-dark dark:bg-luxury-deeper dark:text-luxury-cream transition-colors duration-500">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-luxury-cream/80 dark:bg-luxury-deeper/80 backdrop-blur-xl border-b border-gold-500/10 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="font-playfair text-2xl md:text-3xl tracking-[0.3em] text-gold-500 font-bold">AURUM</a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-sm tracking-[0.2em] uppercase">Home</a>
+          <a href="product.html" class="nav-link text-sm tracking-[0.2em] uppercase">Collections</a>
+          <a href="blog.html" class="nav-link active text-sm tracking-[0.2em] uppercase">Journal</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center hover:bg-gold-500/10 transition" aria-label="Toggle theme">
+            <svg id="sunIcon" class="w-5 h-5 text-gold-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="moonIcon" class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE -->
+  <article class="pt-28 pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- Breadcrumb -->
+      <div class="mb-8 text-sm opacity-50">
+        <a href="index.html" class="hover:text-gold-500 transition">Home</a> / 
+        <a href="blog.html" class="hover:text-gold-500 transition">Journal</a> / 
+        <span class="text-gold-500">Sustainable Luxury</span>
+      </div>
+
+      <div class="mb-8">
+        <span class="text-[10px] tracking-[0.2em] uppercase text-gold-500 bg-gold-500/10 px-3 py-1">Trends</span>
+      </div>
+      <h1 class="font-playfair text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 scroll-reveal">The Rise of Sustainable Luxury Jewelry</h1>
+      <div class="flex items-center gap-4 mb-10 text-sm opacity-50 scroll-reveal">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500 text-sm">A</div>
+          <span>Alexandra Duval</span>
+        </div>
+        <span>•</span>
+        <span>March 15, 2026</span>
+        <span>•</span>
+        <span>8 min read</span>
+      </div>
+
+      <div class="aspect-video overflow-hidden mb-12 scroll-reveal">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=1200&q=80" alt="Sustainable jewelry" class="w-full h-full object-cover">
+      </div>
+
+      <div class="prose-content space-y-6 text-base leading-relaxed opacity-70 scroll-reveal">
+        <p>The world of luxury jewelry is undergoing a profound transformation. As conscious consumerism rises, the most discerning collectors are seeking pieces that embody not just beauty and craftsmanship, but also ethical responsibility and environmental stewardship.</p>
+        
+        <h2 class="font-playfair text-2xl !opacity-100 !text-luxury-dark dark:!text-luxury-cream mt-12 mb-4">A New Era of Elegance</h2>
+        <p>At AURUM, we've witnessed this shift firsthand. Our clients don't simply want to wear beautiful jewelry — they want to know the story behind every stone, every setting, every careful stroke of the artisan's hand. This demand has pushed the entire industry toward greater transparency and accountability.</p>
+        
+        <blockquote class="border-l-2 border-gold-500 pl-6 py-2 my-8 font-playfair text-xl italic !opacity-80">"True luxury lies not in ostentation, but in the knowledge that beauty and conscience can coexist."</blockquote>
+        
+        <h2 class="font-playfair text-2xl !opacity-100 !text-luxury-dark dark:!text-luxury-cream mt-12 mb-4">Ethical Sourcing: Beyond Certification</h2>
+        <p>While certifications like the Kimberley Process provide a baseline, leading houses are going further. AURUM partners directly with mining communities, ensuring fair wages, safe working conditions, and environmental restoration. We trace every gemstone from mine to masterpiece.</p>
+        
+        <p>Our commitment extends to recycled precious metals. Over 80% of the gold used in our 2026 collection comes from responsibly recycled sources, reducing our environmental footprint without any compromise on purity or quality.</p>
+
+        <h2 class="font-playfair text-2xl !opacity-100 !text-luxury-dark dark:!text-luxury-cream mt-12 mb-4">The Future is Brilliant</h2>
+        <p>Lab-grown diamonds are no longer a compromise — they're a conscious choice. With identical chemical, physical, and optical properties to mined diamonds, they offer the same fire and brilliance with a fraction of the environmental impact. AURUM's "Future Brilliant" collection celebrates this innovation.</p>
+        
+        <p>As we look ahead, sustainable luxury isn't a trend — it's the new standard. And at AURUM, we're proud to lead this beautiful evolution.</p>
+      </div>
+
+      <!-- Tags -->
+      <div class="mt-12 pt-8 border-t border-gold-500/10 flex flex-wrap gap-2">
+        <span class="px-3 py-1 border border-gold-500/20 text-xs">Sustainability</span>
+        <span class="px-3 py-1 border border-gold-500/20 text-xs">Luxury</span>
+        <span class="px-3 py-1 border border-gold-500/20 text-xs">Ethical Sourcing</span>
+        <span class="px-3 py-1 border border-gold-500/20 text-xs">Diamonds</span>
+      </div>
+
+      <!-- Like -->
+      <div class="mt-8 flex items-center gap-4">
+        <button id="likeBtn" onclick="this.classList.toggle('liked');this.querySelector('span').textContent=this.classList.contains('liked')?'245':'244'" class="flex items-center gap-2 px-5 py-2 border border-gold-500/20 hover:border-gold-500 transition text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span>244</span>
+        </button>
+      </div>
+
+      <!-- Comments -->
+      <div class="mt-16">
+        <h3 class="font-playfair text-2xl mb-8">Comments <span class="text-gold-500">(3)</span></h3>
+        <div class="space-y-6 mb-8">
+          <div class="bg-white/40 dark:bg-luxury-charcoal/30 p-6 border border-gold-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500 text-sm">M</div>
+              <div><p class="text-sm font-medium">Marie L.</p><p class="text-[10px] opacity-40">2 days ago</p></div>
+            </div>
+            <p class="text-sm opacity-60">Wonderful article! I've been thinking more about where my jewelry comes from and this has really opened my eyes.</p>
+          </div>
+          <div class="bg-white/40 dark:bg-luxury-charcoal/30 p-6 border border-gold-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500 text-sm">R</div>
+              <div><p class="text-sm font-medium">Robert K.</p><p class="text-[10px] opacity-40">3 days ago</p></div>
+            </div>
+            <p class="text-sm opacity-60">The Future Brilliant collection sounds amazing. Would love to see more lab-grown options.</p>
+          </div>
+          <div class="bg-white/40 dark:bg-luxury-charcoal/30 p-6 border border-gold-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center font-playfair text-gold-500 text-sm">S</div>
+              <div><p class="text-sm font-medium">Sarah J.</p><p class="text-[10px] opacity-40">5 days ago</p></div>
+            </div>
+            <p class="text-sm opacity-60">This is exactly why I choose AURUM. Knowing that my jewelry is ethically made makes it even more precious to me.</p>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault();showToast('Comment submitted!');this.reset();" class="space-y-4">
+          <textarea placeholder="Share your thoughts..." rows="4" class="w-full px-4 py-3 bg-transparent border border-gold-500/20 text-sm focus:outline-none focus:border-gold-500/50 transition resize-none"></textarea>
+          <button type="submit" class="px-8 py-3 bg-gold-500 text-luxury-dark font-semibold text-sm tracking-[0.1em] uppercase hover:bg-gold-400 transition">Post Comment</button>
+        </form>
+      </div>
+    </div>
+  </article>
+
+  <!-- FOOTER -->
+  <footer class="py-12 border-t border-gold-500/10">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <a href="index.html" class="font-playfair text-xl tracking-[0.3em] text-gold-500">AURUM</a>
+      <p class="text-xs opacity-40 mt-4">© 2026 AURUM. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-luxury-dark dark:bg-luxury-cream text-white dark:text-luxury-dark px-6 py-3 rounded-full text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg"></span>
+  </div>
+
+  <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-gold-500 text-luxury-dark rounded-full flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-gold-400 z-40" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
